@@ -40,13 +40,14 @@ img {
 
 /* Header */
 header {
-    position: absolute;
+    position: fixed;
     top: 0;
-    left: 50%;
-    transform: translateX(-50%);
-    z-index: 10;
+    left: 0;
+    right: 0;
+    z-index: 100;
     width: 100%;
     max-width: 960px;
+    margin: 0 auto;
     padding: 15px 10px;
     display: flex;
     justify-content: space-between;
@@ -75,13 +76,17 @@ header nav a:hover {
 /* Main Visual (#home) */
 #home {
     min-height: 670px;
-    padding: 140px 20px 70px;
+    padding: 160px 20px 70px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
     align-items: center;
     text-align: center;
     color: #ffffff;
+    background-image: url('../images/bg_01.png');
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
 }
 
 #home ul {
@@ -96,7 +101,7 @@ header nav a:hover {
     align-items: center;
 }
 
-#home h1 {
+#home h2 {
     font-family: 'Playfair Display', serif;
     font-weight: 900;
     font-size: 32px;
@@ -104,7 +109,7 @@ header nav a:hover {
     letter-spacing: 0.01em;
 }
 
-#home h1::after {
+#home h2::after {
     content: '';
     display: block;
     width: 50px;
@@ -157,4 +162,259 @@ header nav a:hover {
 #home ol button[aria-pressed="true"] {
     border-color: var(--primary-color);
     background-color: var(--primary-color);
+}
+/* 
+    ? 전문적인 프롬프트 해석
+    현재 구조를 보면 <header>와 hero영역인 <section>이 위아래로 나눠져 있어. 기존 디자인 시안을 보면 <header>는 상단에 고정되어 있고, 그 아래 <section>영역에는 꽉차게 배경이미지가 들어가야해.
+다음 조건에 맞춰서 CSS를 작성해.
+--------이상 일반적인 프롬프트 / 이하 전문적인 프롬프트
+배경삽입 : <section>영역에 내 폴더 "images"에 있는 "bg_01.png"를 꽉 차는 배경(cover)으로 넣어줘.
+? 꽉차는 배경 : cover = 무조건 공간을 꽉 채우기 = 반드시 공간보다 큰 사이즈의 이미지가 필요.
+? 비율로 채우는 배경 : contain = 가로, 세로 둘중 하나가 먼저 "공간"의 경계에 닿을때까지 꽉 채우기
+? 무조건 너비를 기준으로 채우기 : 100% = 가로만 기준으로 "공간"의 경계에 닿을때까지 꽉 채우기
+헤더띄우기 : <header>가 배경이미지위로 겹쳐서 상단에 고정(fixed) 되도록 위치 속성(position)과 계층(z-index)을 설정해줘.
+? position : 위로 띄우는 것과 관련된 속성 명
+? fixed : browser 좌측상단을 기준좌표로 생각하고 고정 시키며 띄우기
+? absolute : 근처 부모에 상대기준(relative)이 있다면 그곳을 기준으로, 없다면 browser 좌측상단을 기준으로 띄우기 ( 스크롤영향받음 = 비고정)
+? relative : 상대기준좌표 설정 및 좌표 입력시 현재 자신이 있는 위치에서 떠오르며 이동.
+? sticky : 특정 상단 좌표 기준까지는 스크롤 영향을 받다가, 그 기준에 도달 시 fixed처럼 고정되는 값.
+겹침 방지 : <header>가 둥둥 떠 있어서 <section>의 글자(We Are Awesome...)를 가리지 않도록, <section>상단에 적절한 여백(padding-top)을 추가해 줘.
+! margin : 코드상 들여쓰기를 기준으로 같은 선상(동위선상)에 놓인 아이들끼리 서로 간격을 벌리는 개념.
+! padding : 코드상 들여쓰기를 기준으로 부모,자손간에 놓인 관계끼리 간격을 벌리는 개념.
+*/
+
+/* 2. OUR STORY (#about) */
+#about {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 70px 10px;
+    display: grid;
+    grid-template-columns: 335px 1fr;
+    column-gap: 65px;
+    align-items: center;
+}
+
+#about figure {
+    grid-column: 1;
+    grid-row: 1 / 5;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#about h2,
+#about p,
+#about a {
+    grid-column: 2;
+}
+
+#about h2 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 22px;
+    line-height: 1.2;
+    letter-spacing: 0.05em;
+    color: #413d4b;
+    margin-bottom: 24px;
+}
+
+#about p {
+    font-size: 14px;
+    font-weight: 300;
+    line-height: 1.6;
+    letter-spacing: 0.03em;
+    color: rgba(65, 61, 75, 0.75);
+    margin-bottom: 24px;
+}
+
+#about p:last-of-type {
+    margin-bottom: 30px;
+}
+
+#about a {
+    justify-self: start;
+    display: inline-block;
+    padding: 13px 16px;
+    border: 1px solid var(--primary-color);
+    border-radius: 2px;
+    font-family: 'Hammersmith One', sans-serif;
+    font-size: 16px;
+    line-height: 1;
+    color: var(--primary-color);
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+#about a:hover {
+    background-color: var(--primary-color);
+    color: #ffffff;
+}
+
+/* 3. WATCH OUR STORY (#story-video) */
+#story-video {
+    min-height: 550px;
+    padding: 40px 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 32px;
+    text-align: center;
+    color: #ffffff;
+    background-image: url('../images/bg_02.png');
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+}
+
+#story-video button {
+    width: 100px;
+    height: 100px;
+    border: 3px solid #ffffff;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #ffffff;
+    transition: border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+#story-video button svg {
+    width: 48px;
+    height: 48px;
+    display: block;
+}
+
+#story-video button svg polygon {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 3;
+    stroke-linejoin: round;
+}
+
+#story-video button:hover {
+    border-color: var(--primary-color);
+    color: var(--primary-color);
+    transform: scale(1.05);
+}
+
+#story-video h2 {
+    font-family: 'Roboto', sans-serif;
+    font-weight: 900;
+    font-size: 16px;
+    letter-spacing: 0.05em;
+    color: #ffffff;
+}
+
+/* 4. EXPERTISE (#expertise) */
+#expertise {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 75px 10px 90px;
+    text-align: center;
+}
+
+#expertise h2 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 22px;
+    line-height: 1.2;
+    letter-spacing: 0.05em;
+    color: #413d4b;
+    margin-bottom: 14px;
+}
+
+#expertise > p {
+    font-family: 'Playfair Display', serif;
+    font-weight: 400;
+    font-size: 14px;
+    letter-spacing: 0.075em;
+    color: rgba(47, 45, 53, 0.75);
+}
+
+#expertise > p::after {
+    content: '';
+    display: block;
+    width: 50px;
+    height: 2px;
+    margin: 18px auto 50px;
+    background-color: rgba(65, 61, 75, 0.3);
+}
+
+#expertise ul {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    /* 
+        ? (display: grid 또는 flex) 
+        1. 배치와 관련된 속성을 display 라고 명명함.
+        2. none : 화면상에서 지운다.
+        3. block : 너비를 기본 100%를 사용하게 하면서 상,하 배치만 가능하게
+        4. inline-block : 너비는 자신의 너비만을 사용하게 하면서 좌,우 배치가 가능하게.(브라우저 크기에 따라 떨어지고 올라옴= 개행)
+        5. grid : 열 배치에 강함.
+        6. flex : 열,행의 변칙적인 배치에 강함.
+    */
+}
+
+#expertise ul li {
+    padding: 38px 25px 42px;
+    text-align: center;
+}
+
+#expertise ul li:nth-child(-n+3) {
+    border-bottom: 1px solid #ebebeb;
+}
+
+#expertise ul li:not(:nth-child(3n)) {
+    border-right: 1px solid #ebebeb;
+}
+
+#expertise ul li::before {
+    content: '';
+    display: block;
+    width: 52px;
+    height: 52px;
+    margin: 0 auto 30px;
+}
+
+#expertise ul li:nth-child(1)::before {
+    background: url('../images/ico_01.png') no-repeat center;
+}
+
+#expertise ul li:nth-child(2)::before {
+    background: url('../images/ico_02.png') no-repeat center;
+}
+
+#expertise ul li:nth-child(3)::before {
+    background: url('../images/ico_03.png') no-repeat center;
+}
+
+#expertise ul li:nth-child(4)::before {
+    background: url('../images/ico_04.png') no-repeat center;
+}
+
+#expertise ul li:nth-child(5)::before {
+    background: url('../images/ico_05.png') no-repeat center;
+}
+
+#expertise ul li:nth-child(6)::before {
+    background: url('../images/ico_06.png') no-repeat center;
+}
+/* ! 위 background - shorthand  문법에서는 같은 명령이 반복되는 아쉬움이 있다. */
+
+#expertise ul li h3 {
+    font-family: 'Roboto', sans-serif;
+    font-weight: 900;
+    font-size: 14px;
+    letter-spacing: 0.05em;
+    color: #413d4b;
+    margin-bottom: 18px;
+}
+
+#expertise ul li p {
+    max-width: 260px;
+    margin: 0 auto;
+    font-size: 14px;
+    font-weight: 300;
+    line-height: 1.6;
+    letter-spacing: 0.05em;
+    color: rgba(51, 51, 51, 0.75);
 }
