@@ -753,3 +753,336 @@ header nav a:hover {
     object-fit: cover;
     display: block;
 }
+
+/* 8. CONTACT (#contact) */
+#contact {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 70px 10px;
+    display: grid;
+    grid-template-columns: minmax(0, 460px) minmax(0, 380px);
+    justify-content: space-between;
+    align-items: start;
+    gap: 35px 40px;
+}
+
+#contact h2 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 22px;
+    line-height: 1.2;
+    letter-spacing: 0.05em;
+    color: #413d4b;
+}
+
+#contact h2:first-of-type {
+    grid-column: 1;
+    grid-row: 1;
+}
+
+#contact h2:last-of-type {
+    grid-column: 2;
+    grid-row: 1;
+}
+
+/* Left: Contact Form */
+#contact form {
+    grid-column: 1;
+    grid-row: 2;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+#contact form label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+}
+
+#contact form input,
+#contact form textarea {
+    width: 100%;
+    padding: 13px 20px;
+    border: 1px solid #e5e5e5;
+    font-family: 'Roboto', sans-serif;
+    font-weight: 300;
+    font-size: 14px;
+    letter-spacing: 0.05em;
+    color: #413d4b;
+    background-color: #ffffff;
+    outline: none;
+    transition: border-color 0.2s ease;
+}
+
+#contact form input {
+    height: 45px;
+}
+
+#contact form textarea {
+    height: 200px;
+    resize: none;
+    /* ! none : css에서 부정 할 수 있는 수단중 최대 부정사 */
+}
+
+#contact form input::placeholder,
+#contact form textarea::placeholder {
+    color: rgba(65, 61, 75, 0.5);
+}
+
+#contact form input:focus,
+#contact form textarea:focus {
+    border-color: var(--primary-color);
+}
+
+#contact form button {
+    align-self: flex-start;
+    padding: 13px 32px;
+    border: 1px solid var(--primary-color);
+    border-radius: 2px;
+    font-family: 'Hammersmith One', sans-serif;
+    font-size: 16px;
+    line-height: 1;
+    color: var(--primary-color);
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+#contact form button:hover {
+    background-color: var(--primary-color);
+    color: #ffffff;
+}
+
+/* Right: Happy Client Logos (162x70) */
+#contact ul {
+    grid-column: 2;
+    grid-row: 2;
+    display: grid;
+    grid-template-columns: repeat(2, 162px);
+    justify-content: space-between;
+    row-gap: 14px;
+}
+
+#contact ul li {
+    width: 162px;
+    height: 70px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#contact ul li img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+/* 9. FOOTER (footer) */
+footer {
+    padding: 70px 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) repeat(3, minmax(0, 300px)) minmax(0, 1fr);
+    column-gap: 20px;
+    row-gap: 70px;
+    color: #ffffff;
+    background-image: url('../images/bg_05.png');
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+}
+
+/* 1~3번 박스: 상단 3열 배치 */
+footer > div:nth-child(1) {
+    grid-column: 2;
+    grid-row: 1;
+}
+
+footer > div:nth-child(2) {
+    grid-column: 3;
+    grid-row: 1;
+}
+
+footer > div:nth-child(3) {
+    grid-column: 4;
+    grid-row: 1;
+}
+
+/* 1번 박스: 로고 및 소개 */
+footer > div:nth-child(1) > a {
+    display: inline-block;
+    margin-bottom: 24px;
+}
+
+footer > div:nth-child(1) p {
+    font-size: 14px;
+    font-weight: 300;
+    line-height: 1.85;
+    letter-spacing: 0.025em;
+}
+
+/* 2~3번 박스 공통 제목 */
+footer h2 {
+    padding-top: 16px;
+    margin-bottom: 34px;
+    font-family: 'Roboto', sans-serif;
+    font-weight: 900;
+    font-size: 15px;
+    letter-spacing: 0.05em;
+    color: #ffffff;
+}
+
+/* 2번 박스: 오피스 위치 및 연락처 */
+footer address {
+    font-style: normal;
+}
+
+footer address p {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    font-size: 14px;
+    font-weight: 300;
+    line-height: 1.85;
+    letter-spacing: 0.025em;
+}
+
+footer address p + p {
+    align-items: center;
+    margin-top: 18px;
+}
+
+footer address p img {
+    flex-shrink: 0;
+    margin-top: 5px;
+}
+
+footer address p + p img {
+    margin-top: 0;
+}
+
+footer address a {
+    transition: color 0.2s ease;
+}
+
+footer address a:hover {
+    color: var(--primary-color);
+}
+
+/* 3번 박스: 뉴스레터 폼 & SNS */
+footer form {
+    position: relative;
+    display: flex;
+    align-items: stretch;
+    gap: 10px;
+    margin-bottom: 27px;
+}
+
+footer form label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+}
+
+footer form input {
+    flex: 1;
+    min-width: 0;
+    height: 45px;
+    padding: 0 15px;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    background: transparent;
+    font-family: 'Roboto', sans-serif;
+    font-weight: 300;
+    font-size: 14px;
+    letter-spacing: 0.025em;
+    color: #ffffff;
+    outline: none;
+    transition: border-color 0.2s ease;
+}
+
+footer form input::placeholder {
+    color: rgba(255, 255, 255, 0.75);
+}
+
+footer form input:focus {
+    border-color: var(--primary-color);
+}
+
+footer form button {
+    width: 70px;
+    height: 45px;
+    flex-shrink: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: rgba(255, 255, 255, 0.5);
+    transition: background-color 0.2s ease;
+}
+
+footer form button:hover {
+    background-color: var(--primary-color);
+}
+
+footer > div:nth-child(3) ul {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+footer > div:nth-child(3) ul a {
+    display: block;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+footer > div:nth-child(3) ul a:hover {
+    opacity: 0.75;
+    transform: translateY(-2px);
+}
+
+/* 4번 박스: 하단 보조 메뉴 & 저작권 (개행 후 좌우 분할) */
+footer > div:nth-child(4) {
+    grid-column: 2 / 5;
+    grid-row: 2;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+footer nav ul {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+}
+
+footer nav a {
+    font-size: 14px;
+    font-weight: 400;
+    letter-spacing: 0.025em;
+    color: #ffffff;
+    transition: color 0.2s ease;
+}
+
+footer nav a:hover {
+    color: var(--primary-color);
+}
+
+footer > div:nth-child(4) p {
+    font-size: 14px;
+    font-weight: 400;
+    letter-spacing: 0.025em;
+    color: #ffffff;
+}
