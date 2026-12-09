@@ -261,7 +261,15 @@
     <!-- 7. PEOPLE SAY (Testimonials) 섹션 -->
     <section id="testimonials" aria-labelledby="testimonials-heading">
       <h2 id="testimonials-heading">PEOPLE SAY</h2>
+      <!-- 
+        ? 시안에 존재하지 않는 타이틀
+        1. semantic 대형 공간 태그 중 : section, article은 "권장"되는 방식이 직계에 타이틀(h1~h6)이 존재하거나
+        2. 직계 자손의 공간내 타이틀이 존재 해야함.
+        3. 아래 방식처럼 처리하면 불필요한 타이틀없이도 충분히 접근성 보완이 가능.
+        <div id="testimonials" title="PEOPLE SAY">
 
+        </div>
+        -->
       <figure>
         <!-- figure : 흉상,동상. - img(이미지)+figcaption(이미지설명) -->
         <blockquote>
