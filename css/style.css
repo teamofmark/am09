@@ -418,3 +418,193 @@ header nav a:hover {
     letter-spacing: 0.05em;
     color: rgba(51, 51, 51, 0.75);
 }
+
+/* 5. MEET OUR AMAZING TEAM (#teams) */
+#teams {
+    padding: 70px 10px;
+    text-align: center;
+    color: #ffffff;
+    background-image: url('../images/bg_03.png');
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+}
+
+#teams h2 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 22px;
+    line-height: 1.2;
+    letter-spacing: 0.05em;
+    color: #ffffff;
+    margin-bottom: 14px;
+}
+
+#teams > p:first-of-type {
+    font-family: 'Playfair Display', serif;
+    font-weight: 400;
+    font-size: 14px;
+    letter-spacing: 0.075em;
+    color: #f9f9f9;
+}
+
+#teams > p:first-of-type::after {
+    content: '';
+    display: block;
+    width: 50px;
+    height: 2px;
+    margin: 18px auto 48px;
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+#teams ul {
+    max-width: 940px;
+    margin: 0 auto 70px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+#teams ul li img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+#teams figcaption {
+    padding: 20px 10px 24px;
+    border: 1px solid rgba(225, 225, 225, 0.5);
+    border-top: 0;
+    text-align: center;
+}
+
+#teams figcaption h3 {
+    font-family: 'Roboto', sans-serif;
+    font-weight: 900;
+    font-size: 14px;
+    letter-spacing: 0.05em;
+    color: #ffffff;
+    margin-bottom: 8px;
+}
+
+#teams figcaption p {
+    font-size: 13px;
+    font-weight: 300;
+    letter-spacing: 0.025em;
+    color: rgba(250, 250, 250, 0.7);
+}
+
+#teams > p:last-of-type {
+    font-size: 14px;
+    font-weight: 300;
+    letter-spacing: 0.05em;
+    color: #f3f3f3;
+    margin-bottom: 26px;
+}
+
+#teams > a {
+    display: inline-block;
+    padding: 13px 16px;
+    border: 1px solid var(--primary-color);
+    border-radius: 2px;
+    font-family: 'Hammersmith One', sans-serif;
+    font-size: 16px;
+    line-height: 1;
+    color: var(--primary-color);
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+#teams > a:hover {
+    background-color: var(--primary-color);
+    color: #ffffff;
+}
+
+/* 6. OUR WORKS (#works) */
+#works {
+    padding: 70px 0;
+    display: grid;
+    grid-template-columns: minmax(10px, 1fr) minmax(0, 470px) minmax(0, 470px) minmax(10px, 1fr);
+    align-items: center;
+}
+
+#works h2 {
+    grid-column: 2;
+    justify-self: start;
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 22px;
+    line-height: 1.2;
+    letter-spacing: 0.05em;
+    color: #413d4b;
+}
+
+#works > a {
+    grid-column: 3;
+    justify-self: end;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 300;
+    letter-spacing: 0.05em;
+    color: #413d4b;
+    transition: color 0.2s ease;
+}
+
+#works > a::after {
+    content: '';
+    width: 7px;
+    height: 7px;
+    border-top: 1px solid currentColor;
+    border-right: 1px solid currentColor;
+    transform: rotate(45deg);
+}
+
+#works > a:hover {
+    color: var(--primary-color);
+}
+
+#works ul {
+    grid-column: 1 / -1;
+    width: 100%;
+    margin: 70px 0;
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+}
+
+#works ul li a {
+    display: block;
+    overflow: hidden;
+}
+
+#works ul li img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 270 / 200;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.3s ease;
+}
+
+#works ul li a:hover img {
+    transform: scale(1.05);
+}
+
+#works button {
+    grid-column: 2 / 4;
+    justify-self: center;
+    display: inline-block;
+    padding: 13px 28px;
+    border: 1px solid var(--primary-color);
+    border-radius: 2px;
+    font-family: 'Hammersmith One', sans-serif;
+    font-size: 16px;
+    line-height: 1;
+    color: var(--primary-color);
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+#works button:hover {
+    background-color: var(--primary-color);
+    color: #ffffff;
+}
