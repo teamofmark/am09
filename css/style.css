@@ -1086,3 +1086,167 @@ footer > div:nth-child(4) p {
     letter-spacing: 0.025em;
     color: #ffffff;
 }
+/*
+    M/Q Responsive(미디어쿼리를 활용한 반응형 기준)
+    1. desktop : 1920 x 1080(가변)을 기준으로 제작. 최소 규격은 1280px(현재는 거의 없음). 보편적으로 1366(ibm=windows) or 1440(mac book..) 을 기준으로 계산함.
+    2. tablet : 768 x 1024(가변)을 기준으로 제작. 최소규격은 744px(아이패드 미니 8.3)을 기준으로 계산함. 최대규격은 ???(가변수치가 너무 광범위함=데스크탑범위와 중첩)
+    3. mobile : 280 x 653(가변)=(갤럭시 폴드1)을 기준으로 제작. 최대 규격은 2,504를 기준으로 계산함
+    ! mobile = 일반 아이폰 맥스. 1320.. 아이패드 프로. 1668.. 이렇듯이 서로 범위가 중첩되는 상황이 많아짐.
+*/
+/* ==================================================
+   Tablet Responsive (max-width: 1279px / min 768px)
+   ================================================== */
+@media (max-width: 1279px) {
+    /* Header & Visual */
+    header {
+        padding: 15px 24px;
+    }
+
+    header nav ul {
+        gap: 18px;
+    }
+
+    #home {
+        min-height: 600px;
+        padding: 140px 24px 60px;
+    }
+
+    /* 2. OUR STORY */
+    #about {
+        padding: 60px 24px;
+        grid-template-columns: minmax(180px, 240px) 1fr;
+        column-gap: 45px;
+    }
+
+    /* 3. VIDEO */
+    #story-video {
+        min-height: 460px;
+    }
+
+    /* 4. EXPERTISE */
+    #expertise {
+        padding: 60px 24px 70px;
+    }
+
+    #expertise ul li {
+        padding: 30px 16px 34px;
+    }
+
+    /* 5. TEAMS */
+    #teams {
+        padding: 60px 24px;
+    }
+
+    #teams ul {
+        gap: 15px;
+        margin-bottom: 50px;
+    }
+
+    #teams figcaption {
+        padding: 16px 8px 20px;
+    }
+
+    /* 6. OUR WORKS */
+    #works {
+        padding: 60px 0;
+        grid-template-columns: minmax(24px, 1fr) minmax(0, 470px) minmax(0, 470px) minmax(24px, 1fr);
+    }
+
+    #works ul {
+        margin: 50px 0;
+    }
+
+    /* 7. TESTIMONIALS */
+    #testimonials {
+        padding: 60px 24px;
+    }
+
+    /* 8. CONTACT (로고 충돌 해결 및 비율 유동화) */
+    #contact {
+        padding: 60px 24px;
+        grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+        gap: 30px 36px;
+    }
+
+    #contact ul {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        column-gap: 20px;
+        row-gap: 12px;
+    }
+
+    #contact ul li {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 162 / 70;
+    }
+
+   /* 9. FOOTER (768px~1279px 적응형) */
+    footer {
+        padding: 60px 0;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 458px) minmax(0, 458px) minmax(0, 1fr);
+        column-gap: 24px;
+        row-gap: 50px;
+    }
+
+    footer > div:nth-child(1) {
+        grid-column: 2;
+        grid-row: 1;
+    }
+
+    footer > div:nth-child(2) {
+        grid-column: 3;
+        grid-row: 1;
+    }
+
+    footer address p {
+        display: block;
+        position: relative;
+        padding-left: 30px;
+    }
+
+    footer address p br {
+        display: none;
+    }
+
+    footer address p img {
+        position: absolute;
+        left: 0;
+        top: 5px;
+        margin-top: 0;
+    }
+
+    footer address p + p img {
+        top: 50%;
+        transform: translateY(-50%);
+    }
+
+    footer > div:nth-child(3) {
+        grid-column: 2 / 4;
+        grid-row: 2;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        align-items: center;
+        gap: 24px;
+    }
+
+    footer > div:nth-child(3) h2 {
+        grid-column: 1 / -1;
+        padding-top: 0;
+        margin-bottom: 0;
+    }
+
+    footer form {
+        margin-bottom: 0;
+    }
+
+    footer > div:nth-child(3) ul {
+        width: 100%;
+        justify-content: space-between;
+        gap: 0;
+    }
+
+    footer > div:nth-child(4) {
+        grid-column: 2 / 4;
+        grid-row: 3;
+    }
+}
