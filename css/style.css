@@ -1250,3 +1250,20 @@ footer > div:nth-child(4) p {
         grid-row: 3;
     }
 }
+/* 
+    ? footer 병목현상이 일어난 이유
+    ? 1. desktop 에서 불필요한 grid 방식에 내부 flex 방식을 사용 했기 때문
+    ? 2. tablet으로 넘어오면서 열배치방식에 강한 grid 코드의 간섭과 내부 flex 배치 방식에 충돌로 인하여 일어남.
+    todo. p 태그 부분의 처리는 이미 구조에 있던 img 태그를 공중에 띄우고(position), 텍스트 부분들이 겹치지 않게 하기 위해 내부 padding을 설정하게 지시.
+    todo. sns icons의 배치는 ai가 flex로 선언해놨던 코드를 이용, 설정만 변경
+    ? flex 공간 배치 핵심 기억
+    * 1. justify - (좌,중,우) / align- (상,중,하)
+    * 2. -content(부모가 자손들을) / -items(자손들끼리) / -self(자손 당사자=혼자)
+    * 3. flex-start : justify = 좌, align = 상
+    * 4. flex-end : justify = 우, align = 하
+    * 5. center : justify, align = 중
+    * 6. space-: -content계열에서만 사용 가능.
+        -between : 첫 대상 좌측끝, 마지막 대상 우측끝에 둔 상태로 나머지 공간 균등 분배
+        -around : 첫 대상도 마지막 대상도 부모 좌,우 사이 간격을 나머지 공간들과 균등 분배
+        -evenly : 대상들 간 최대 간격 계산 후 남는 공간을 좌,우 부모 좌,우 사이 간격으로 배치
+*/
