@@ -1267,3 +1267,243 @@ footer > div:nth-child(4) p {
         -around : 첫 대상도 마지막 대상도 부모 좌,우 사이 간격을 나머지 공간들과 균등 분배
         -evenly : 대상들 간 최대 간격 계산 후 남는 공간을 좌,우 부모 좌,우 사이 간격으로 배치
 */
+/* 공통 영역(또는 기존 Header CSS 바로 아래)에 추가: PC/태블릿에서 햄버거 버튼 숨김 */
+.gnb-toggle {
+    display: none;
+}
+
+/* ==================================================
+   Mobile Responsive - Header & GNB (max-width: 767px)
+   ================================================== */
+@media (max-width: 767px) {
+    header {
+        padding: 15px 20px;
+    }
+
+    /* 모바일 햄버거 버튼 */
+    .gnb-toggle {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 5px;
+        width: 36px;
+        height: 34px;
+        padding: 0;
+        border: 1px solid rgba(255, 255, 255, 0.75);
+        border-radius: 2px;
+        background: transparent;
+        transition: border-color 0.2s ease;
+    }
+
+    .gnb-toggle span {
+        display: block;
+        width: 18px;
+        height: 2px;
+        background-color: #ffffff;
+        transition: transform 0.25s ease, opacity 0.2s ease, background-color 0.2s ease;
+    }
+
+    /* 메뉴 열림 상태(X자 전환) */
+    .gnb-toggle[aria-expanded="true"] {
+        border-color: var(--primary-color);
+    }
+
+    .gnb-toggle[aria-expanded="true"] span:nth-child(1) {
+        transform: translateY(7px) rotate(45deg);
+        background-color: var(--primary-color);
+    }
+
+    .gnb-toggle[aria-expanded="true"] span:nth-child(2) {
+        opacity: 0;
+    }
+
+    .gnb-toggle[aria-expanded="true"] span:nth-child(3) {
+        transform: translateY(-7px) rotate(-45deg);
+        background-color: var(--primary-color);
+    }
+
+    /* 플로팅 메뉴 패널 */
+    header nav {
+        position: absolute;
+        top: calc(100% + 4px);
+        right: 20px;
+        width: min(260px, calc(100vw - 40px));
+        padding: 12px 0;
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        border-radius: 6px;
+        background-color: rgba(25, 19, 58, 0.96);
+        backdrop-filter: blur(8px);
+        box-shadow: 0 16px 36px rgba(10, 6, 30, 0.45);
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-8px);
+        pointer-events: none;
+        transition: opacity 0.22s ease, transform 0.22s ease, visibility 0.22s ease;
+    }
+
+    header nav.is-open {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+        pointer-events: auto;
+    }
+
+    header nav ul {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+    }
+
+    header nav a {
+        display: block;
+        padding: 12px 22px;
+        font-size: 13px;
+        letter-spacing: 0.06em;
+        transition: color 0.2s ease, background-color 0.2s ease;
+    }
+
+    header nav a[aria-current="page"],
+    header nav a:hover {
+        background-color: rgba(0, 224, 208, 0.08);
+    }
+    /* 1. MAIN VISUAL (#home) */
+    #home {
+        min-height: 520px;
+        padding: 110px 20px 40px;
+    }
+
+    #home h1 {
+        font-size: clamp(24px, 6.5vw, 30px);
+    }
+
+    #home h1::after {
+        margin: 18px auto 22px;
+    }
+
+    #home p {
+        font-size: 13px;
+        line-height: 1.65;
+        letter-spacing: 0.03em;
+        margin-bottom: 36px;
+    }
+
+    #home ul li a {
+        padding: 12px 16px;
+        font-size: 15px;
+    }
+
+    #home ol {
+        margin-top: 40px;
+        gap: 8px;
+    }
+    /* 2. OUR STORY (#about) */
+    #about {
+        padding: 55px 20px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    #about figure {
+        margin-bottom: 30px;
+    }
+
+    #about figure img {
+        max-width: 190px;
+        width: 100%;
+        height: auto;
+    }
+
+    #about h2 {
+        font-size: 20px;
+        margin-bottom: 18px;
+    }
+
+    #about p {
+        font-size: 13px;
+        line-height: 1.65;
+        margin-bottom: 18px;
+    }
+
+    #about p:last-of-type {
+        margin-bottom: 26px;
+    }
+
+    #about a {
+        padding: 12px 16px;
+        font-size: 15px;
+    }
+
+    /* 3. WATCH OUR STORY (#story-video) */
+    #story-video {
+        min-height: 340px;
+        padding: 40px 20px;
+        gap: 22px;
+    }
+
+    #story-video button {
+        width: 84px;
+        height: 84px;
+    }
+
+    #story-video button svg {
+        width: 40px;
+        height: 40px;
+    }
+
+    #story-video h2 {
+        font-size: 15px;
+    }
+    /* 4. EXPERTISE (#expertise) */
+    #expertise {
+        padding: 55px 20px 60px;
+    }
+
+    #expertise h2 {
+        font-size: 20px;
+        margin-bottom: 12px;
+    }
+
+    #expertise > p {
+        font-size: 13px;
+        line-height: 1.5;
+    }
+
+    #expertise > p::after {
+        margin: 16px auto 20px;
+    }
+
+    #expertise ul {
+        grid-template-columns: 1fr;
+    }
+
+    #expertise ul li {
+        padding: 32px 10px;
+        border-bottom: 1px solid #ebebeb;
+    }
+
+    #expertise ul li:not(:nth-child(3n)) {
+        border-right: 0;
+    }
+
+    #expertise ul li:last-child {
+        padding-bottom: 0;
+        border-bottom: 0;
+    }
+
+    #expertise ul li::before {
+        margin-bottom: 22px;
+    }
+
+    #expertise ul li h3 {
+        font-size: 13px;
+        margin-bottom: 14px;
+    }
+
+    #expertise ul li p {
+        max-width: 300px;
+        font-size: 13px;
+    }
+}
