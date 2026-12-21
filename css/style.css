@@ -1557,4 +1557,38 @@ footer > div:nth-child(4) p {
         padding: 12px 16px;
         font-size: 15px;
     }
+    /* 6. OUR WORKS (#works) */
+    #works {
+        padding: 55px 0;
+        grid-template-columns: 20px auto 1fr 20px;
+        column-gap: 12px;
+    }
+
+    #works h2 {
+        font-size: clamp(16px, 4.5vw, 20px);
+        white-space: nowrap;
+    }
+
+    #works > a {
+        gap: 5px;
+        font-size: clamp(11px, 3vw, 13px);
+        letter-spacing: 0.02em;
+        white-space: nowrap;
+    }
+
+    #works > a::after {
+        width: 6px;
+        height: 6px;
+    }
+
+    #works ul {
+        margin: 40px 0;
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    #works button {
+        padding: 12px 26px;
+        font-size: 15px;
+    }
 }
