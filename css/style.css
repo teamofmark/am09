@@ -39,6 +39,7 @@ img {
 }
 
 /* Header */
+/* Header (기본 영역) */
 header {
     position: fixed;
     top: 0;
@@ -46,12 +47,20 @@ header {
     right: 0;
     z-index: 100;
     width: 100%;
-    max-width: 960px;
-    margin: 0 auto;
-    padding: 15px 10px;
+    padding: 15px max(10px, calc((100% - 940px) / 2));
     display: flex;
     justify-content: space-between;
     align-items: center;
+    background-color: transparent;
+    border-bottom: 1px solid transparent;
+    transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+header.is-scrolled {
+    background-color: rgba(25, 19, 58, 0.9);
+    backdrop-filter: blur(8px);
+    border-bottom-color: rgba(255, 255, 255, 0.14);
+    box-shadow: 0 4px 20px rgba(10, 6, 30, 0.25);
 }
 
 header nav ul {
@@ -1098,8 +1107,8 @@ footer > div:nth-child(4) p {
    ================================================== */
 @media (max-width: 1279px) {
     /* Header & Visual */
-    header {
-        padding: 15px 24px;
+header {
+        padding: 15px max(24px, calc((100% - 940px) / 2));
     }
 
     header nav ul {
@@ -1590,5 +1599,181 @@ footer > div:nth-child(4) p {
     #works button {
         padding: 12px 26px;
         font-size: 15px;
+    }
+    /* 7. PEOPLE SAY (#testimonials) */
+    #testimonials {
+        padding: 55px 20px;
+        grid-template-columns: minmax(0, 1fr) auto auto auto minmax(0, 1fr);
+        column-gap: clamp(4px, 1.5vw, 16px);
+    }
+
+    #testimonials figure {
+        margin: 0 auto 32px;
+    }
+
+    #testimonials figure::before {
+        margin: 0 auto 28px;
+    }
+
+    #testimonials blockquote p {
+        font-size: 14px;
+        line-height: 1.65;
+        color: #ffffff;
+        margin-bottom: 32px;
+    }
+
+    #testimonials figcaption strong {
+        margin-bottom: 6px;
+    }
+
+    #testimonials figcaption span {
+        color: rgba(255, 255, 255, 0.8);
+    }
+
+    #testimonials > button {
+        width: clamp(16px, 5vw, 24px);
+        height: 40px;
+    }
+
+    #testimonials > button:first-of-type,
+    #testimonials > button:last-of-type {
+        background-size: 9px 17px;
+    }
+
+    #testimonials ul {
+        height: clamp(44px, 13vw, 64px);
+        gap: clamp(5px, 2vw, 12px);
+    }
+
+    #testimonials ul button {
+        flex-shrink: 0;
+        width: clamp(28px, 8.5vw, 42px);
+        height: clamp(28px, 8.5vw, 42px);
+        aspect-ratio: 1 / 1;
+    }
+
+    #testimonials ul button[aria-pressed="true"] {
+        width: clamp(44px, 13vw, 64px);
+        height: clamp(44px, 13vw, 64px);
+    }
+    /* 8. CONTACT (#contact) */
+    #contact {
+        padding: 55px 20px;
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+    }
+
+    #contact h2 {
+        font-size: 20px;
+        margin-bottom: 24px;
+    }
+
+    #contact form {
+        gap: 16px;
+        margin-bottom: 50px;
+    }
+
+    #contact form input {
+        padding: 12px 16px;
+    }
+
+    #contact form textarea {
+        height: 170px;
+        padding: 14px 16px;
+    }
+
+    #contact form button {
+        padding: 12px 28px;
+        font-size: 15px;
+    }
+
+    #contact ul {
+        column-gap: clamp(16px, 6vw, 30px);
+        row-gap: clamp(10px, 3vw, 16px);
+    }
+    /* 9. FOOTER (footer) */
+    footer {
+        padding: 55px 20px 45px;
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 40px;
+    }
+
+    /* 1번 박스: 로고 및 소개 */
+    footer > div:nth-child(1) > a {
+        margin-bottom: 20px;
+    }
+
+    footer > div:nth-child(1) p {
+        font-size: 13px;
+        line-height: 1.75;
+    }
+
+    /* 2~3번 박스 공통 제목 */
+    footer h2 {
+        padding-top: 0;
+        margin-bottom: 20px;
+    }
+
+    /* 2번 박스: 오피스 위치 및 연락처 */
+    footer address p {
+        font-size: 13px;
+        line-height: 1.75;
+    }
+
+    /* 3번 박스: 뉴스레터 폼 & SNS (태블릿 2열 해제 후 세로 배치) */
+    footer > div:nth-child(3) {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+    }
+
+    footer > div:nth-child(3) h2 {
+        margin-bottom: 20px;
+    }
+
+    footer form {
+        margin-bottom: 22px;
+    }
+
+    footer form button {
+        width: clamp(54px, 18vw, 70px);
+    }
+
+    footer > div:nth-child(3) ul li {
+        flex: 0 1 35px;
+    }
+
+    footer > div:nth-child(3) ul li img {
+        width: 100%;
+        max-width: 35px;
+        height: auto;
+    }
+
+    /* 4번 박스: 하단 보조 메뉴 & 저작권 */
+    footer > div:nth-child(4) {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 18px;
+        text-align: center;
+    }
+
+    footer nav ul {
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 10px 16px;
+    }
+
+    footer nav a {
+        font-size: clamp(12px, 3.2vw, 14px);
+        white-space: nowrap;
+    }
+
+    footer > div:nth-child(4) p {
+        font-size: 13px;
     }
 }
