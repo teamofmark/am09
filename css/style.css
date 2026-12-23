@@ -786,7 +786,15 @@ header nav a:hover {
     object-fit: cover;
     display: block;
 }
+/* #testimonials 후기 내용 부드러운 전환 */
+#testimonials figure {
+    transition: opacity 0.25s ease, transform 0.25s ease;
+}
 
+#testimonials figure.is-fading {
+    opacity: 0;
+    transform: translateY(6px);
+}
 /* 8. CONTACT (#contact) */
 #contact {
     max-width: 960px;
@@ -915,6 +923,35 @@ header nav a:hover {
     height: 100%;
     object-fit: contain;
     display: block;
+}
+/* #contact 폼 전송 상태 안내 & 중복 클릭 방지 */
+#contact form button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+#contact form .form-status {
+    padding: 12px 16px;
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.5;
+    border-radius: 2px;
+}
+
+#contact form .form-status:empty {
+    display: none;
+}
+
+#contact form .form-status.is-success {
+    color: #008b80;
+    background-color: rgba(0, 224, 208, 0.08);
+    border: 1px solid var(--primary-color);
+}
+
+#contact form .form-status.is-error {
+    color: #c0392b;
+    background-color: rgba(192, 57, 43, 0.08);
+    border: 1px solid rgba(192, 57, 43, 0.4);
 }
 
 /* 9. FOOTER (footer) */

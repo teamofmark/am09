@@ -174,3 +174,177 @@ document.addEventListener('DOMContentLoaded', () => {
     goToSlide(currentIndex);
     startAutoplay();
 });
+document.addEventListener('DOMContentLoaded', () => {
+    const testimonialsSection = document.querySelector('#testimonials');
+    if (!testimonialsSection) return;
+
+    const figure = testimonialsSection.querySelector('figure');
+    const quoteEl = figure?.querySelector('blockquote p');
+    const nameEl = figure?.querySelector('figcaption strong');
+    const roleEl = figure?.querySelector('figcaption span');
+    const prevBtn = testimonialsSection.querySelector(':scope > button:first-of-type');
+    const nextBtn = testimonialsSection.querySelector(':scope > button:last-of-type');
+    const thumbButtons = Array.from(testimonialsSection.querySelectorAll('ul button'));
+
+    if (!figure || !quoteEl || !nameEl || !roleEl || !prevBtn || !nextBtn || thumbButtons.length === 0) {
+        return;
+    }
+
+    // 1. 5명분 후기 데이터 (3번째 항목이 초기 활성화된 JANE GALADRIEL)
+    const testimonials = [
+        {
+            quote: 'Working with this creative team transformed our entire digital presence. From early wireframes to the final pixel-perfect launch, every milestone was handled with clarity, speed, and thoughtful craftsmanship that exceeded expectations.',
+            name: 'MARCUS VANCE',
+            role: 'FOUNDER PIXELCRAFT'
+        },
+        {
+            quote: 'Their attention to detail and user experience is unmatched. They took our rough product concept and turned it into a clean, intuitive platform that our customers genuinely enjoy using every single day.',
+            name: 'ELENA ROSTOVA',
+            role: 'HEAD OF PRODUCT NOVA'
+        },
+        {
+            quote: "This is Photoshop's version of Lorem Ipsum. Proin gravida nibh vel velit auctor aliquet. Aenean sollicitudin, lorem quis bibendum auctor, nisi elit consequat ipsum, nec sagittis sem nibh id elit. Duis sed odio sit amet nibh vulputate cursus a sit amet mauris. Morbi accumsan ipsum velit. Nam nec tellus a odio tincidunt auctor a ornare odio. Sed non mauris vitae erat consequat auctor eu in elit.",
+            name: 'JANE GALADRIEL',
+            role: 'CEO TENGKUREP'
+        },
+        {
+            quote: 'Rarely do you find an agency that balances bold visual storytelling with rock-solid front-end engineering. Our conversion rates rose immediately after redesigning our core brand website together.',
+            name: 'DANIEL KIM',
+            role: 'CREATIVE DIRECTOR STUDIO K'
+        },
+        {
+            quote: 'Communication was effortless throughout the entire project. They listened closely to our brand goals, challenged us with smart design ideas, and delivered a responsive site that shines across desktop and mobile.',
+            name: 'SOPHIA MARTINEZ',
+            role: 'BRAND STRATEGIST LUMEN'
+        }
+    ];
+
+    if (thumbButtons.length !== testimonials.length) return;
+
+    figure.setAttribute('aria-live', 'polite');
+
+    // 접근성 라벨 및 이미지 alt 동기화
+    thumbButtons.forEach((btn, index) => {
+        const person = testimonials[index];
+        btn.setAttribute('aria-label', `${person.name} 후기 보기`);
+        const img = btn.querySelector('img');
+        if (img) {
+            img.alt = `${person.name} 프로필 사진`;
+        }
+    });
+
+    let currentIndex = thumbButtons.findIndex((btn) => btn.getAttribute('aria-pressed') === 'true');
+    if (currentIndex < 0) currentIndex = 2;
+
+    let fadeTimer = null;
+
+    const updateTestimonial = (targetIndex, immediate = false) => {
+        const nextIndex = (targetIndex + testimonials.length) % testimonials.length;
+        const data = testimonials[nextIndex];
+
+        // 썸네일 버튼 활성 상태(aria-pressed) 즉시 전환 -> 원형 크기 애니메이션 시작
+        thumbButtons.forEach((btn, index) => {
+            btn.setAttribute('aria-pressed', String(index === nextIndex));
+        });
+
+        currentIndex = nextIndex;
+
+        if (fadeTimer !== null) {
+            clearTimeout(fadeTimer);
+            fadeTimer = null;
+        }
+
+        if (immediate) {
+            quoteEl.textContent = data.quote;
+            nameEl.textContent = data.name;
+            roleEl.textContent = data.role;
+            figure.classList.remove('is-fading');
+            return;
+        }
+
+        figure.classList.add('is-fading');
+
+        fadeTimer = setTimeout(() => {
+            quoteEl.textContent = data.quote;
+            nameEl.textContent = data.name;
+            roleEl.textContent = data.role;
+            figure.classList.remove('is-fading');
+            fadeTimer = null;
+        }, 180);
+    };
+
+    // 2. 프로필 썸네일 클릭 전환
+    thumbButtons.forEach((btn, index) => {
+        btn.addEventListener('click', () => {
+            if (index === currentIndex) return;
+            updateTestimonial(index);
+        });
+    });
+
+    // 3. 좌·우 화살표 순환 이동
+    prevBtn.addEventListener('click', () => {
+        updateTestimonial(currentIndex - 1);
+    });
+
+    nextBtn.addEventListener('click', () => {
+        updateTestimonial(currentIndex + 1);
+    });
+
+    // 초기 상태 동기화
+    updateTestimonial(currentIndex, true);
+});
+
+document.addEventListener('DOMContentLoaded', () => {
+    const contactForm = document.querySelector('#contact form');
+    if (!contactForm) return;
+
+    const submitBtn = contactForm.querySelector('button[type="submit"]');
+    const defaultBtnText = submitBtn ? submitBtn.textContent : 'SUBMIT';
+
+    const statusEl = document.createElement('p');
+    statusEl.className = 'form-status';
+    statusEl.setAttribute('role', 'status');
+    statusEl.setAttribute('aria-live', 'polite');
+    contactForm.appendChild(statusEl);
+
+    contactForm.addEventListener('submit', async (event) => {
+        event.preventDefault();
+
+        statusEl.textContent = '';
+        statusEl.classList.remove('is-success', 'is-error');
+
+        if (submitBtn) {
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'SENDING...';
+        }
+
+        try {
+            const response = await fetch(contactForm.action, {
+                method: contactForm.method || 'POST',
+                body: new FormData(contactForm),
+                headers: {
+                    Accept: 'application/json'
+                }
+            });
+
+            if (response.ok) {
+                statusEl.textContent = '메시지가 성공적으로 전송되었습니다. 빠른 시일 내에 답변드리겠습니다.';
+                statusEl.classList.add('is-success');
+                contactForm.reset();
+            } else {
+                const result = await response.json().catch(() => null);
+                const errorMessage = result?.errors?.map((err) => err.message).join(', ');
+                statusEl.textContent = errorMessage || '전송 중 문제가 발생했습니다. 입력 내용을 확인 후 다시 시도해 주세요.';
+                statusEl.classList.add('is-error');
+            }
+        } catch (error) {
+            statusEl.textContent = '네트워크 오류가 발생했습니다. 잠시 후 다시 시도해 주세요.';
+            statusEl.classList.add('is-error');
+        } finally {
+            if (submitBtn) {
+                submitBtn.disabled = false;
+                submitBtn.textContent = defaultBtnText;
+            }
+        }
+    });
+});
