@@ -172,6 +172,30 @@ header nav a:hover {
     border-color: var(--primary-color);
     background-color: var(--primary-color);
 }
+/* #home 슬라이드 전환 */
+#home ul {
+    display: grid;
+}
+
+#home ul li {
+    grid-area: 1 / 1;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    pointer-events: none;
+    transition: opacity 0.45s ease, transform 0.45s ease, visibility 0.45s ease;
+}
+
+#home ul li.is-active {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+    pointer-events: auto;
+}
+
+#home ol button {
+    transition: background-color 0.25s ease, border-color 0.25s ease;
+}
 /* 
     ? 전문적인 프롬프트 해석
     현재 구조를 보면 <header>와 hero영역인 <section>이 위아래로 나눠져 있어. 기존 디자인 시안을 보면 <header>는 상단에 고정되어 있고, 그 아래 <section>영역에는 꽉차게 배경이미지가 들어가야해.

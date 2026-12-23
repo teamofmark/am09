@@ -77,3 +77,100 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 });
+
+document.addEventListener('DOMContentLoaded', () => {
+    const homeSection = document.querySelector('#home');
+    if (!homeSection) return;
+
+    const slides = Array.from(homeSection.querySelectorAll('ul li'));
+    const dots = Array.from(homeSection.querySelectorAll('ol button'));
+
+    if (slides.length === 0 || slides.length !== dots.length) return;
+
+    const AUTOPLAY_DELAY = 5000;
+    let currentIndex = slides.findIndex((slide) => slide.classList.contains('is-active'));
+    if (currentIndex < 0) currentIndex = 0;
+
+    let timerId = null;
+    let isPaused = false;
+
+    const goToSlide = (targetIndex) => {
+        const nextIndex = (targetIndex + slides.length) % slides.length;
+
+        slides.forEach((slide, index) => {
+            const isActive = index === nextIndex;
+            slide.classList.toggle('is-active', isActive);
+            slide.setAttribute('aria-hidden', String(!isActive));
+
+            const link = slide.querySelector('a');
+            if (link) {
+                link.tabIndex = isActive ? 0 : -1;
+            }
+
+            dots[index].setAttribute('aria-pressed', String(isActive));
+        });
+
+        currentIndex = nextIndex;
+    };
+
+    const stopAutoplay = () => {
+        if (timerId !== null) {
+            clearInterval(timerId);
+            timerId = null;
+        }
+    };
+
+    const startAutoplay = () => {
+        stopAutoplay();
+        if (isPaused || document.hidden) return;
+
+        timerId = setInterval(() => {
+            goToSlide(currentIndex + 1);
+        }, AUTOPLAY_DELAY);
+    };
+
+    // 하단 점 버튼 클릭 시 해당 슬라이드로 이동 & 타이머 재시작
+    dots.forEach((dot, index) => {
+        dot.addEventListener('click', () => {
+            if (index !== currentIndex) {
+                goToSlide(index);
+            }
+            startAutoplay();
+        });
+    });
+
+    // 마우스 호버 및 키보드 포커스 시 자동 넘김 일시 정지
+    homeSection.addEventListener('mouseenter', () => {
+        isPaused = true;
+        stopAutoplay();
+    });
+
+    homeSection.addEventListener('mouseleave', () => {
+        isPaused = false;
+        startAutoplay();
+    });
+
+    homeSection.addEventListener('focusin', () => {
+        isPaused = true;
+        stopAutoplay();
+    });
+
+    homeSection.addEventListener('focusout', (event) => {
+        if (!homeSection.contains(event.relatedTarget)) {
+            isPaused = false;
+            startAutoplay();
+        }
+    });
+
+    // 다른 탭 이동 시 타이머 꼬임 방지
+    document.addEventListener('visibilitychange', () => {
+        if (document.hidden) {
+            stopAutoplay();
+        } else {
+            startAutoplay();
+        }
+    });
+
+    goToSlide(currentIndex);
+    startAutoplay();
+});
